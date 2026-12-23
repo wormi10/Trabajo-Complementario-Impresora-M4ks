@@ -1,0 +1,40 @@
+behaviors:
+  PrusaMK4SController:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 512
+      buffer_size: 8192
+      learning_rate: 5.0e-4
+      beta: 5.0e-3
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+    network_settings:
+      normalize: true
+      hidden_units: 128
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    max_steps: 1000000
+    time_horizon: 64
+    summary_freq: 1000
+    keep_checkpoints: 5
+    checkpoint_interval: 100000
+
+environment_parameters:
+  max_print_speed: 0.025
+  reach_distance:
+    curriculum:
+      - name: Lesson0_Acercamiento15mm
+        completion_criteria:
+          measure: reward
+          behavior: PrusaMK4SController
+          signal_smoothing: true
+          min_lesson_length: 100
+          threshold: 9.0
+        value: 0.015
+      - name: Lesson1_Precision5mm
+        value: 0.005
